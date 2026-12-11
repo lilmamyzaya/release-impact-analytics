@@ -26,7 +26,10 @@ log = logging.getLogger("release_analytics")
 def cmd_collect(args: argparse.Namespace, db: Database) -> bool:
     token = config.github_token()
     if not token:
-        log.info("GITHUB_TOKEN не задан: лимит GitHub API — 60 запросов в час")
+        log.warning(
+            "Токен GitHub не найден (GITHUB_TOKEN или `gh auth login`): лимит API — 60 запросов в час, "
+            "для крупного репозитория сбор займёт много часов"
+        )
     client = GitHubClient(token=token, max_wait_seconds=args.max_wait)
     try:
         result = collect_repository(client, db, args.repo, max_pages=args.max_pages)

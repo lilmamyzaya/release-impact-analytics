@@ -53,10 +53,11 @@ def collect_repository(
             n_issues, n_prs = db.upsert_issues(repo_id, page)
             result.issues += n_issues
             result.pull_requests += n_prs
-            log.info(
-                "Страница %d: +%d обращений, +%d PR (осталось запросов: %s)",
-                pages, n_issues, n_prs, client.rate_limit_remaining,
-            )
+            if pages % 10 == 0:
+                log.info(
+                    "Страниц: %d, обращений: %d, PR: %d (осталось запросов: %s)",
+                    pages, result.issues, result.pull_requests, client.rate_limit_remaining,
+                )
         if max_pages is not None and pages >= max_pages:
             result.status = "partial"
             result.message = f"Достигнут лимит страниц ({max_pages}); повторный запуск продолжит сбор"
