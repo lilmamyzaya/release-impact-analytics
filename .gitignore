@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Локальная база и сгенерированные отчёты
+data/*.db
+data/*.db-wal
+data/*.db-shm
+reports/
